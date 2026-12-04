@@ -41,3 +41,18 @@ NOT YET CONFIGURED
 - Database RLS verification
 
 Never share your Supabase service_role key, secret key, or database password.
+
+
+OFFLINE MODE UPDATE
+- ZAGIYO now caches its app shell using a service worker.
+- Visitors must open ZAGIYO while online at least once so the app shell can be cached.
+- Each visitor must tap "Save for offline" on individual music tracks while online.
+- Saved audio and the last-loaded published music list are stored locally in that visitor's browser using IndexedDB.
+- Offline music is only available on the same browser/device that saved it. Clearing site data or browser storage may remove downloads.
+- Admin login, uploads, and Supabase synchronization still require an internet connection.
+- Audio storage uses the device's available browser storage quota; very large files may fail to save.
+
+IMPORTANT BEFORE DEPLOYING
+- This ZIP's config.js contains placeholder Supabase values. Do not overwrite the working config.js in your live GitHub repository with this placeholder file.
+- Keep your existing working Supabase project URL and publishable/anon key in the deployed config.js.
+- Never use a service_role or secret key in browser code.
