@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9eee5">
+  <title>ZAGIYO — Take a breath. You've got this.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ZAGIYO home"><span class="brand-mark">z</span><span>ZAGIYO</span></a>
+    <nav><a href="#study">Study Corner</a><a href="#about">About</a></nav>
+    <button class="admin-link" id="openAdmin">Admin login <span>↗</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> A LITTLE SPACE TO RESET</p>
+        <h1>Make room for<br><em>a calmer mind.</em></h1>
+        <p class="hero-text">A quiet corner for your study sessions. Let gentle classical music help you slow down, settle in, and find your rhythm.</p>
+        <a class="primary-btn" href="#study">Explore the Study Corner <span>→</span></a>
+        <p class="hero-note">Take it one page, one task, one breath at a time.</p>
+      </div>
+      <div class="hero-art" aria-label="Decorative calm illustration">
+        <div class="sun"></div><div class="art-arch"></div>
+        <div class="art-plant plant-one"><i></i><i></i><i></i><b></b></div>
+        <div class="art-plant plant-two"><i></i><i></i><i></i><b></b></div>
+        <div class="art-book book-one"></div><div class="art-book book-two"></div>
+        <div class="art-cup"><span></span></div>
+        <div class="art-caption">slow down · breathe · begin</div>
+      </div>
+    </section>
+
+    <section class="welcome-strip">
+      <div><span class="tiny-label">YOUR MOMENT OF CALM</span><h2>There’s no rush. Just press play.</h2></div>
+      <p>Choose a piece, get comfortable, and let the music accompany your next little step.</p>
+    </section>
+
+    <section class="study-section" id="study">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE COLLECTION</p><h2>Study Corner</h2><p class="muted">A collection of gentle classical instrumentals for focused, peaceful study.</p></div>
+        <div class="count-pill" id="trackCount">0 pieces</div>
+      </div>
+      <div class="filter-row">
+        <label class="searchbox"><span>⌕</span><input id="searchTracks" type="search" placeholder="Find a piece or composer…"></label>
+        <button class="filter-btn active" id="allTracks">All music</button>
+        <button class="filter-btn" id="favoriteTracks">♡ Favorites</button>
+      </div>
+      <div class="track-grid" id="trackGrid">
+        <div class="empty-state"><div class="empty-icon">♫</div><h3>Your Study Corner is being prepared.</h3><p>Published music will appear here once ZAGIYO is connected to its music library.</p></div>
+      </div>
+    </section>
+
+    <section class="quote-section" id="about">
+      <div class="quote-mark">“</div>
+      <p>You do not have to do everything at once.<br><em>Just begin with what is in front of you.</em></p>
+      <span> A gentle reminder from ZAGIYO</span>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">z</span><span>ZAGIYO</span></a><span>Take a breath. You've got this.</span><span>Made for calmer study days.</span></footer>
+
+  <div class="player" id="player" hidden>
+    <div class="player-track"><div class="mini-cover" id="playerCover">♫</div><div><strong id="playerTitle">Nothing playing</strong><small id="playerComposer">Choose a piece to begin</small></div></div>
+    <div class="player-controls"><button id="prevTrack" aria-label="Previous">⏮</button><button class="play-button" id="playPause" aria-label="Play or pause">▶</button><button id="nextTrack" aria-label="Next">⏭</button></div>
+    <div class="player-progress"><span id="currentTime">0:00</span><input id="progress" type="range" min="0" max="100" value="0"><span id="totalTime">0:00</span></div>
+    <div class="player-volume"><span>♪</span><input id="volume" type="range" min="0" max="1" step=".01" value=".8"></div>
+    <audio id="audio"></audio>
+  </div>
+
+  <div class="modal-backdrop" id="adminModal" hidden>
+    <section class="admin-modal">
+      <button class="close-modal" id="closeAdmin" aria-label="Close">×</button>
+      <div id="loginPanel">
+        <p class="eyebrow">ZAGIYO TEAM</p><h2>Welcome back.</h2><p class="muted">Sign in with an authorized administrator account.</p>
+        <form id="loginForm"><label>Email address<input type="email" id="adminEmail" required autocomplete="username" placeholder="admin@example.com"></label><label>Password<input type="password" id="adminPassword" required autocomplete="current-password" placeholder="Your password"></label><button class="primary-btn full-btn" type="submit">Sign in <span>→</span></button><p class="form-message" id="loginMessage"></p></form>
+      </div>
+      <div id="dashboardPanel" hidden>
+        <p class="eyebrow">ADMIN DASHBOARD</p><h2>Music library</h2><p class="muted">Upload a track and publish it to the public Study Corner.</p>
+        <form id="uploadForm" class="upload-form">
+          <label>Track title<input id="trackTitle" required maxlength="120" placeholder="e.g. A Gentle Morning"></label>
+          <label>Composer<input id="trackComposer" maxlength="120" placeholder="Composer name"></label>
+          <div class="two-fields"><label>Audio file<input id="audioFile" type="file" accept="audio/*" required></label><label>Cover image<input id="coverFile" type="file" accept="image/*"></label></div>
+          <label class="check-label"><input type="checkbox" id="publishTrack" checked> Publish after upload</label>
+          <button class="primary-btn full-btn" type="submit">Upload music <span>↑</span></button><p class="form-message" id="uploadMessage"></p>
+        </form>
+        <div class="dashboard-list"><h3>Uploaded music</h3><div id="adminTrackList" class="admin-track-list">Loading…</div></div>
+        <button class="text-btn" id="signOut">Sign out</button>
+      </div>
+    </section>
+  </div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
